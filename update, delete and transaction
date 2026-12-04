@@ -1,0 +1,51 @@
+START TRANSACTION;
+UPDATE Product SET Price=60 WHERE Product_ID=101;
+SELECT Product_ID,Product_Name,Price FROM Product WHERE Product_ID=101;
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Product SET Price=70,Status='Active' WHERE Product_ID=103;
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Product SET Stock_Quantity=Stock_Quantity+20 WHERE Product_ID=101;
+UPDATE Inventory SET Current_Stock=Current_Stock+20 WHERE Product_ID=101;
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Product SET Price=Price+2 WHERE Product_ID IN (104,102);
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Inventory SET Reorder_Stock=15 WHERE Current_Stock<20;
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Product SET Status='Inactive' WHERE Product_ID=110;
+ROLLBACK;
+
+UPDATE Product SET Price=99 WHERE Product_ID=9999;
+
+START TRANSACTION;
+SELECT * FROM Product WHERE Category_ID=10;
+DELETE FROM Category WHERE Category_ID=10;
+ROLLBACK;
+
+SELECT * FROM Inventory WHERE Product_ID=110;
+SELECT * FROM Sales_Details WHERE Product_ID=110;
+
+SELECT * FROM Sales_Transactions WHERE Cashier_ID=4;
+
+START TRANSACTION;
+DELETE FROM Product;
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Product SET Stock_Quantity=Stock_Quantity-2 WHERE Product_ID=101 AND Stock_Quantity>=2;
+UPDATE Inventory SET Current_Stock=Current_Stock-2 WHERE Product_ID=101 AND Current_Stock>=2;
+SELECT Product_Name,Stock_Quantity FROM Product WHERE Product_ID=101;
+ROLLBACK;
+
+START TRANSACTION;
+UPDATE Product SET Price=Price+1 WHERE Product_ID=110;
+COMMIT;
