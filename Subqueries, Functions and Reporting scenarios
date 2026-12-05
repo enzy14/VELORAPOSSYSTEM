@@ -1,0 +1,30 @@
+SELECT Product_Name,Price FROM Product WHERE Price>(SELECT AVG(Price) FROM Product);
+
+SELECT Product_Name,Price FROM Product WHERE Price=(SELECT MAX(Price) FROM Product);
+
+SELECT Product_Name FROM Product WHERE Category_ID IN (SELECT Category_ID FROM Category WHERE Status='Active');
+
+SELECT p.Product_Name,i.Current_Stock,i.Reorder_Stock,CASE WHEN i.Current_Stock=0 THEN 'OUT OF STOCK' 
+WHEN i.Current_Stock<=i.Reorder_Stock THEN 'LOW STOCK' ELSE 'SUFFICIENT' END AS Stock_Status 
+FROM Inventory i JOIN Product p ON i.Product_ID=p.Product_ID;
+
+SELECT Product_Name,IFNULL(Barcode,'No barcode') AS Barcode_Display FROM Product;
+
+SELECT Sale_ID,Sale_Date,Total_Amount FROM Sales_Transactions WHERE Sale_Date>='2026-10-01' AND Sale_Date<'2026-10-02';
+
+SELECT Sale_ID,SUM(Subtotal) AS Detail_Total FROM Sales_Details GROUP BY Sale_ID;
+
+SELECT p.Product_Name,SUM(d.Quantity) AS Units_Sold FROM Sales_Details d JOIN Product p 
+ON d.Product_ID=p.Product_ID GROUP BY p.Product_ID,p.Product_Name ORDER BY Units_Sold DESC LIMIT 5;
+
+SELECT pm.Method_Name,COUNT(s.Sale_ID) AS Transactions,SUM(s.Total_Amount) AS Sales_Total 
+FROM Sales_Transactions s JOIN Payment_Method pm ON s.Payment_Method_ID=pm.Payment_Method_ID GROUP BY pm.Method_Name;
+
+SELECT c.Full_Name,COUNT(s.Sale_ID) AS Transactions,SUM(s.Total_Amount) AS Sales_Total 
+FROM Cashier_Login c LEFT JOIN Sales_Transactions s ON c.Cashier_ID=s.Cashier_ID GROUP BY c.Cashier_ID,c.Full_Name;
+
+SELECT p.Product_Name,i.Current_Stock,i.Reorder_Stock FROM Inventory i JOIN Product p 
+ON i.Product_ID=p.Product_ID WHERE i.Current_Stock<=i.Reorder_Stock ORDER BY i.Current_Stock;
+
+SELECT r.Receipt_Number,r.Receipt_Date,r.Total_Items,r.Total_Amount,s.Sale_ID FROM Receipt r 
+JOIN Sales_Transactions s ON r.Sale_ID=s.Sale_ID WHERE s.Sale_ID=1001;
