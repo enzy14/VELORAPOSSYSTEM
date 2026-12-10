@@ -1,0 +1,27 @@
+SELECT Product_Name,Price,Stock_Quantity,Price*Stock_Quantity AS Stock_Value FROM Product;
+
+SELECT COUNT(*) AS Total_Products FROM Product;
+
+SELECT SUM(Stock_Quantity) AS Total_Units FROM Product;
+
+SELECT ROUND(AVG(Price),2) AS Average_Price FROM Product;
+
+SELECT MIN(Price) AS Lowest_Price,MAX(Price) AS Highest_Price FROM Product;
+
+SELECT SUM(Price*Stock_Quantity) AS Estimated_Stock_Value FROM Product;
+
+SELECT Category_ID,COUNT(*) AS Product_Count FROM Product GROUP BY Category_ID;
+
+SELECT Category_ID,COUNT(*) AS Product_Count FROM Product GROUP BY Category_ID HAVING COUNT(*)>=2;
+
+SELECT p.Product_Name,c.Category_Name,p.Price FROM Product p JOIN Category c ON p.Category_ID=c.Category_ID;
+
+SELECT c.Category_Name,p.Product_Name FROM Category c LEFT JOIN Product p ON c.Category_ID=p.Category_ID ORDER BY c.Category_Name;
+
+SELECT p.Product_Name,p.Stock_Quantity,i.Current_Stock,i.Reorder_Stock FROM Product p JOIN Inventory i ON p.Product_ID=i.Product_ID;
+
+SELECT s.Sale_ID,s.Sale_Date,c.Full_Name FROM Sales_Transactions s JOIN Cashier_Login c ON s.Cashier_ID=c.Cashier_ID;
+
+SELECT s.Sale_ID,s.Total_Amount,p.Method_Name FROM Sales_Transactions s JOIN Payment_Method p ON s.Payment_Method_ID=p.Payment_Method_ID;
+
+SELECT d.Sale_ID,p.Product_Name,d.Quantity,d.Unit_Price,d.Subtotal FROM Sales_Details d JOIN Product p ON d.Product_ID=p.Product_ID;
